@@ -41,7 +41,7 @@ Reference: sybill.ai (audited 2026-12-12, desktop 1366px and mobile 375px).
 | /resource-hub, /webinars, /templates, /blogs, playbook, /glossary, /faq | /resources, /webinars, /templates, /blog, /blog/[slug], /playbook, /glossary, /faq |
 | customer stories | /walkthroughs/[slug] (labelled illustrative) |
 | /zoho | /integrations/zoho |
-| /book-a-demo, /contact-us | /book-a-demo, /contact |
+| /book-a-demo, /contact-us | /signup (also replaces the demo page), /contact |
 | /msa, /privacy-policy, /terms-of-service, trust, help | /legal/msa, /legal/privacy, /legal/terms, /security, /help |
 | app login / signup | /login, /signup, /forgot-password, /reset-password |
 

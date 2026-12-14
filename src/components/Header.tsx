@@ -73,8 +73,7 @@ export default function Header() {
         </div>
         <div className="hidden items-center gap-2.5 lg:flex">
           <Link href="/login" className="mr-4 text-white hover:text-sky">Login</Link>
-          <Link href="/signup" className="btn-ghost">Start team trial</Link>
-          <Link href="/book-a-demo" className="btn-white">Book a Demo</Link>
+          <Link href="/signup" className="btn-white">Sign up</Link>
         </div>
         <button className="grid h-10 w-10 place-items-center rounded border border-white text-xl text-white lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu" aria-expanded={mobile}>
           {mobile ? "✕" : "≡"}
@@ -92,8 +91,7 @@ export default function Header() {
           <Link href="/about" className="block border-b border-line py-3 text-base font-medium">About</Link>
           <Link href="/login" className="block py-3 text-base font-medium">Login</Link>
           <div className="flex flex-wrap gap-3 py-3">
-            <Link href="/signup" className="btn-navy">Start team trial</Link>
-            <Link href="/book-a-demo" className="btn-outline">Book a Demo</Link>
+            <Link href="/signup" className="btn-navy">Sign up</Link>
           </div>
         </nav>
       )}

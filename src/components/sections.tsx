@@ -2,11 +2,10 @@ import Link from "next/link";
 import React from "react";
 import { Visual, type VisualKind } from "./visuals";
 
-export function Actions({ dark = true, primary = ["Start team trial", "/signup"], secondary = ["Book a Demo", "/book-a-demo"] }: { dark?: boolean; primary?: string[]; secondary?: string[] }) {
+export function Actions({ dark = true }: { dark?: boolean }) {
   return (
     <div className="flex flex-wrap gap-3">
-      <Link href={primary[1]} className={dark ? "btn-ghost" : "btn-outline"}>{primary[0]}</Link>
-      <Link href={secondary[1]} className={dark ? "btn-white" : "btn-navy"}>{secondary[0]}</Link>
+      <Link href="/signup" className={dark ? "btn-white" : "btn-navy"}>Sign up</Link>
     </div>
   );
 }

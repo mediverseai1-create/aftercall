@@ -10,22 +10,24 @@ const SYSTEM = "You are AfterCall, a careful sales assistant. Use only the mater
 export async function generate(parts: Part[], schema?: object): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new AiError("AI is not configured yet. Add GEMINI_API_KEY to the server environment.");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  let res: Response;
-  try {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: [{ role: "user", parts }],
-        generationConfig: { temperature: 0.3, ...(schema ? { responseMimeType: "application/json", responseSchema: schema } : {}) },
-      }),
-      signal: AbortSignal.timeout(90_000),
-    });
-  } catch {
-    throw new AiError("The AI service did not respond. Try again.");
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{ role: "user", parts }],
+    generationConfig: { temperature: 0.3, ...(schema ? { responseMimeType: "application/json", responseSchema: schema } : {}) },
+  });
+  // Google retires and overloads models, so fall back to a second one on 404, 429 or 5xx.
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])];
+  let res: Response | null = null;
+  for (const model of models) {
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body, signal: AbortSignal.timeout(60_000),
+      });
+    } catch { res = null; continue; }
+    if (res.ok || !(res.status === 404 || res.status === 429 || res.status >= 500)) break;
+    console.warn("Gemini", model, res.status);
   }
+  if (!res) throw new AiError("The AI service did not respond. Try again.");
   if (!res.ok) {
     console.error("Gemini error", res.status, (await res.text()).slice(0, 500));
     throw new AiError(res.status === 429 ? "The AI service is busy. Try again in a minute." : "The AI request failed.");

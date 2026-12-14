@@ -19,7 +19,6 @@ test("schema applies and isolates workspaces", async () => {
     grant execute on function auth.uid() to authenticated, anon, service_role;
   `);
   await db.exec(readFileSync("supabase/schema.sql", "utf8"));
-  await db.exec(`grant all on all tables in schema public to authenticated, service_role; grant all on all sequences in schema public to authenticated, service_role;`);
   await db.exec(`insert into auth.users values ('${A}','a@x.test',now(),'{"company":"A Co"}'), ('${B}','b@x.test',now(),'{}'), ('${C}','c@x.test',now(),'{}')`);
 
   const as = async (uid: string) => { await db.exec(`reset role; select set_config('test.uid','${uid}',false); set role authenticated;`); };

@@ -301,3 +301,9 @@ create policy chat_own on chat_messages for all to authenticated using (user_id 
 create policy sub_read on subscriptions for select to authenticated using (is_member(org_id));
 create policy usage_read on usage_events for select to authenticated using (is_member(org_id));
 -- stripe_events and lead_requests have no policies: service role only.
+
+-- Table access for signed-in users and the server. Row level security (schema.sql) decides which rows.
+-- Needed because newer Supabase projects do not grant this automatically. Safe to run more than once.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;

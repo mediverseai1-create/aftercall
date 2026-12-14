@@ -35,7 +35,7 @@ export const features: Feature[] = [
     faqs: [["Is the risk score made up by AI?", "No. The flags come from fixed rules over your records. AI only explains and suggests."], ["Can I change stages here?", "Yes, stages, amounts and dates are editable on the deal."]],
   },
   {
-    slug: "coaching", name: "Coaching and performance", group: "Intelligence", visual: "summary", app: "/app/coaching",
+    slug: "coaching", name: "Coaching and performance", group: "Intelligence", visual: "coach", app: "/app/coaching",
     title: "Get better from the calls you have already had.",
     text: "Each call can be reviewed for questions asked, how objections were handled and whether it ended with a clear next step.",
     problemTitle: "Coaching loses to the calendar", problems: [["Too many recordings", "Nobody can listen to every call, so most are never reviewed."], ["Vague feedback", "‘Dig deeper’ is hard to act on without the moment it refers to."], ["Uneven ramp", "New reps learn whatever their nearest colleague happens to do."]],
@@ -46,7 +46,7 @@ export const features: Feature[] = [
     faqs: [["Does it score people?", "It gives a per-call review with a simple score to track yourself. It is a coaching aid, not an employment assessment."], ["What does a review cost?", "10 credits."]],
   },
   {
-    slug: "buyer-intelligence", name: "Buyer needs and intent", group: "Intelligence", visual: "summary", app: "/app/insights",
+    slug: "buyer-intelligence", name: "Buyer needs and intent", group: "Intelligence", visual: "insights", app: "/app/insights",
     title: "Keep hold of what your buyers actually care about.",
     text: "Pain points, goals, objections and buying signals are pulled from each call and collected across the account.",
     problemTitle: "Needs get paraphrased into mush", problems: [["Lost wording", "The buyer’s own phrase is replaced by your summary of it."], ["Scattered signals", "Intent shows up across calls that nobody lines up."], ["Generic pitches", "Without specifics, every demo starts to look the same."]],
@@ -57,7 +57,7 @@ export const features: Feature[] = [
     faqs: [["Is intent data bought from third parties?", "No. Everything comes from your own conversations."], ["Can I correct it?", "Yes. Summaries are editable."]],
   },
   {
-    slug: "competitor-intelligence", name: "Competitor intelligence", group: "Intelligence", visual: "ask", app: "/app/insights",
+    slug: "competitor-intelligence", name: "Competitor intelligence", group: "Intelligence", visual: "insights", app: "/app/insights",
     title: "Hear every time a rival comes up, and what was said.",
     text: "AfterCall notes competitor and alternative mentions on calls so you can see patterns and prepare honest answers.",
     problemTitle: "Battlecards go stale fast", problems: [["Anecdotes", "One loud story shapes the whole team’s view of a rival."], ["Missed mentions", "A passing comment about another tool is never written down."], ["Old claims", "Reps repeat comparisons that stopped being true."]],
@@ -79,7 +79,7 @@ export const features: Feature[] = [
     faqs: [["Do plays run automatically?", "No. They are suggestions you choose to act on."], ["Cost?", "A generated plan uses 10 credits. Saved plays are free."]],
   },
   {
-    slug: "pre-meeting-briefs", name: "Pre-meeting briefs", group: "Execution", visual: "summary", app: "/app/briefs",
+    slug: "pre-meeting-briefs", name: "Pre-meeting briefs", group: "Execution", visual: "brief", app: "/app/briefs",
     title: "Walk in prepared, even with ten minutes’ notice.",
     text: "One page with who you are meeting, what has happened, what is open and what to ask.",
     problemTitle: "Preparation is the first thing to get skipped", problems: [["Tab hopping", "Notes, inbox, records and chat, all to remember one account."], ["Repeat questions", "Asking something they already told a colleague."], ["No agenda", "The meeting drifts and ends without a next step."]],
@@ -123,7 +123,7 @@ export const features: Feature[] = [
     faqs: [["Is there a native Salesforce or HubSpot connector?", "Not today. Use CSV, webhooks or the API."], ["Can it overwrite my values?", "Only when you approve that specific change."]],
   },
   {
-    slug: "tasks", name: "AI tasks", group: "Execution", visual: "play", app: "/app/tasks",
+    slug: "tasks", name: "AI tasks", group: "Execution", visual: "tasks", app: "/app/tasks",
     title: "Promises made on calls do not slip.",
     text: "Actions agreed in a conversation become tasks with owners and dates on the right deal.",
     problemTitle: "Slipped tasks cost deals", problems: [["Forgotten promises", "‘I’ll send that over’ and then three back-to-back meetings."], ["No owner", "Both sides assume the other is doing it."], ["Separate lists", "Tasks live away from the deal they belong to."]],
@@ -145,7 +145,7 @@ export const features: Feature[] = [
     faqs: [["Can I rename stages?", "Stages are fixed at present so reporting stays consistent."], ["Multiple currencies?", "One currency per workspace."]],
   },
   {
-    slug: "deal-workspace", name: "Deal workspace", group: "Workspace", visual: "summary", app: "/app/deals",
+    slug: "deal-workspace", name: "Deal workspace", group: "Workspace", visual: "brief", app: "/app/deals",
     title: "Everything about one deal on one screen.",
     text: "Calls, people, tasks, risks, emails and briefs for an opportunity, together.",
     problemTitle: "Context is spread thin", problems: [["Many tools", "Each holds a fragment."], ["Handovers", "A new owner starts from nothing."], ["Slow answers", "Finding one fact takes a search party."]],
@@ -156,7 +156,7 @@ export const features: Feature[] = [
     faqs: [["Who can see a deal?", "Members of your workspace only."], ["Can I delete data?", "Yes, deals and calls can be removed."]],
   },
   {
-    slug: "sharing", name: "Sharing and collaboration", group: "Workspace", visual: "summary", app: "/app/collections",
+    slug: "sharing", name: "Sharing and collaboration", group: "Workspace", visual: "share", app: "/app/collections",
     title: "Share the moment that matters, skip the rest.",
     text: "Save passages from calls into collections your team can learn from.",
     problemTitle: "Great moments disappear", problems: [["Full recordings", "Nobody watches an hour to find one minute."], ["Chat clutter", "Pasted quotes vanish up the channel."], ["No library", "New reps cannot find examples."]],

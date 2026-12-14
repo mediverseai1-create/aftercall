@@ -29,7 +29,7 @@ export default function Footer() {
           <p>© Copyright {new Date().getFullYear()} AfterCall, All Rights Reserved</p>
           <p className="flex gap-6">
             <Link href="/legal/privacy">Privacy Policy</Link>
-            <Link href="/legal/privacy#cookies">Cookies</Link>
+            <Link href="/legal/cookies">Cookies</Link>
             <Link href="/legal/terms">Terms &amp; Conditions</Link>
           </p>
         </div>

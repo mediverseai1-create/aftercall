@@ -124,8 +124,50 @@ function SummaryMock() {
   );
 }
 
-export type VisualKind = "crm" | "ask" | "email" | "play" | "pipeline" | "summary";
+function CoachMock() {
+  return (
+    <Window title="Coaching review">
+      <div className="flex items-center justify-between"><p className="text-xs font-semibold">Discovery · Lumen Co</p><span className="rounded bg-[#ecebfd] px-2 py-0.5 text-[11px] font-semibold text-[#4b3fd1]">7 / 10</span></div>
+      {[["✓", "Asked what month end costs today"], ["✓", "Agreed a dated next step"], ["!", "Moved past the retraining worry"], ["!", "Budget owner not identified"]].map(([m, t]) => <p key={t} className="mt-2.5 flex gap-2 text-xs"><b className={m === "✓" ? "text-[#067647]" : "text-[#b54708]"}>{m}</b>{t}</p>)}
+      <div className="mt-4 rounded border border-line bg-cream p-2.5 text-[11px]"><b>Practise next:</b> when a concern comes up, ask one question before answering it.</div>
+    </Window>
+  );
+}
+
+function BriefMock() {
+  return (
+    <Window title="Pre-meeting brief · Atlas Clinics">
+      {[["Snapshot", "Proposal · $28,000 · decision by 30 Jan"], ["Who is attending", "Mei Tan (Practice Director), Jo Park (IT)"], ["Still open", "Send data migration plan (you)"], ["Risk", "No finance contact on any call"], ["Ask", "Who signs, and what do they need to see?"]].map(([h, t]) => <div key={h} className="flex gap-3 border-b border-line py-2 last:border-0"><span className="w-24 shrink-0 text-[10px] font-semibold uppercase text-blue">{h}</span><span className="text-xs">{t}</span></div>)}
+    </Window>
+  );
+}
+
+function TasksMock() {
+  return (
+    <Window title="Tasks">
+      {[["Send security questionnaire", "You · today", true], ["Share migration plan", "You · Thu", false], ["Confirm pilot users", "Dana · Fri", false], ["Book technical review", "You · next Tue", false]].map(([t, w, d]) => <div key={t as string} className="flex items-center gap-3 border-b border-line py-2.5 last:border-0"><span className={"grid h-4 w-4 place-items-center border text-[10px] " + (d ? "border-blue bg-blue text-white" : "border-line")}>{d ? "✓" : ""}</span><span className={"flex-1 text-xs " + (d ? "text-muted line-through" : "")}>{t as string}</span><span className="text-[10px] text-muted">{w as string}</span></div>)}
+    </Window>
+  );
+}
+
+function InsightsMock() {
+  return (
+    <Window title="Themes across calls">
+      {[["Month end takes too long", 9], ["Retraining the team", 6], ["Spreadsheet as status quo", 5], ["Needs finance sign-off", 3]].map(([t, n]) => <div key={t as string} className="mb-3 last:mb-0"><div className="flex justify-between text-xs"><span>{t}</span><span className="text-muted">{n} calls</span></div><div className="mt-1 h-2 bg-cream"><div className="h-2 bg-bright" style={{ width: (n as number) * 10 + "%" }} /></div></div>)}
+    </Window>
+  );
+}
+
+function ShareMock() {
+  return (
+    <Window title="Collections · Objections">
+      {[["We built something in-house already.", "Good opener for the cost-of-upkeep question"], ["Night shift will not sit through training.", "See how Sam answered with a phased rollout"]].map(([q, n]) => <div key={q} className="mb-3 border-l-2 border-sky bg-paper p-3 last:mb-0"><p className="text-xs font-medium">“{q}”</p><p className="mt-1 text-[11px] text-muted">{n}</p></div>)}
+    </Window>
+  );
+}
+
+export type VisualKind = "crm" | "ask" | "email" | "play" | "pipeline" | "summary" | "coach" | "brief" | "tasks" | "insights" | "share";
 export function Visual({ kind }: { kind: VisualKind }) {
-  const V = { crm: CrmMock, ask: AskMock, email: EmailMock, play: PlayMock, pipeline: PipelineMock, summary: SummaryMock }[kind];
+  const V = { crm: CrmMock, ask: AskMock, email: EmailMock, play: PlayMock, pipeline: PipelineMock, summary: SummaryMock, coach: CoachMock, brief: BriefMock, tasks: TasksMock, insights: InsightsMock, share: ShareMock }[kind];
   return <div className="bg-navy p-5 grid-texture sm:p-9"><V /></div>;
 }

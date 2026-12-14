@@ -12,6 +12,20 @@ const T: [string, string, string][] = [
   ["Summary", "Discovery", "Outcome; pains; current process; people; budget; timeline; next steps."],
   ["Summary", "Demo", "What was shown; reactions; questions; objections; follow-ups."],
   ["Summary", "Handoff", "Goals; success criteria; promises made; risks; contacts."],
+  ["Email", "Meeting confirmation", "Confirm time and attendees, give a three-line agenda and ask what they most want covered."],
+  ["Email", "After a demo", "Name what they reacted to, answer anything left open and propose the next step with a date."],
+  ["Email", "Bringing in a second contact", "Ask your contact who else is affected, and offer a short session designed for that person."],
+  ["Email", "Closing the loop", "Say you will stop chasing, summarise where things stood and make it easy to restart."],
+  ["Email", "Handoff introduction", "Introduce the success lead, restate the goals and list what happens in the first two weeks."],
+  ["Prompt", "Deal health", "What is the evidence that this deal will close, and what is the evidence against?"],
+  ["Prompt", "Promises made", "List everything we committed to on this deal, with the call and whether it is done."],
+  ["Prompt", "Timing", "What has the buyer said about dates and deadlines? Quote them."],
+  ["Prompt", "Stakeholder map", "Who is involved, what does each care about and who have we never spoken to?"],
+  ["Prompt", "Week ahead", "Which open deals have no next step, and what would you suggest for each?"],
+  ["Summary", "Qualification", "Metrics; economic buyer; decision criteria; decision process; paper process; pain; champion; competition."],
+  ["Summary", "Negotiation", "Terms raised; concessions asked; concessions offered; approvals needed; date."],
+  ["Summary", "Renewal check-in", "Outcomes achieved; problems; usage; changes on their side; renewal risk; actions."],
+  ["Summary", "Internal review", "Decision taken; reasons; owner; follow-ups."],
 ];
 
 export default function TemplateBrowser() {

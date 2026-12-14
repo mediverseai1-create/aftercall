@@ -1,4 +1,7 @@
 // Blog posts, walkthroughs, legal pages and glossary. Body format: "## " heading, "- " bullet, blank line separated.
+import { moreFaqs, moreGlossary, morePlaybook, morePosts, moreWalkthroughs } from "./articlesMore";
+import { moreLegal } from "./legalMore";
+
 export type Article = { slug: string; title: string; tag: string; summary: string; body: string };
 
 export const posts: Article[] = [
@@ -200,3 +203,11 @@ Each party protects the other’s confidential information.
 ## Termination
 Either party may end the subscription. On request, workspace data is deleted.` },
 };
+
+posts.push(...morePosts);
+walkthroughs.push(...moreWalkthroughs);
+glossary.push(...moreGlossary);
+glossary.sort((a, b) => a[0].localeCompare(b[0]));
+faqs.push(...moreFaqs);
+playbook.push(...morePlaybook);
+Object.assign(legal, moreLegal);

@@ -7,6 +7,9 @@ const rows = (them: string, a: string, b: string): [string, string, string][] =>
   ["Deal memory", "History across every call on a deal", `Varies; check what ${them} offers on your plan`],
   ["Record changes", "Proposed with evidence, applied on approval", "Varies by product and integration"],
   ["Pricing", "Published flat workspace plans", `See ${them}’s current pricing`],
+  ["Meeting recording", "No bot; you bring the transcript or audio", "Check the current product"],
+  ["Forecast figures", "Calculated from your records", "Varies by product"],
+  ["Agent access", "API and MCP on Pro and Business", "Check the current product"],
 ];
 
 export const comparisons: Compare[] = [

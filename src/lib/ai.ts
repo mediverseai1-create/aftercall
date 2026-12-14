@@ -62,7 +62,7 @@ export async function analyseCall(transcript: string, ctx: { date: string; focus
   const raw = await generate([{ text:
 `Analyse this sales call held on ${ctx.date}. ${ctx.deal}
 ${ctx.focus ? `The team wants particular attention to: ${ctx.focus}` : ""}
-"us" is the seller's side. Dates must be YYYY-MM-DD or empty. amount must be digits only. stage must be one of discovery, evaluation, proposal, negotiation, won, lost. Only propose a field when the call states it, and quote the supporting words in evidence.
+outcome is one or two sentences on what happened and what was agreed; always write it. "us" is the seller's side. Dates must be YYYY-MM-DD or empty. amount must be digits only. stage must be one of discovery, evaluation, proposal, negotiation, won, lost. Only propose a field when the call states it, and quote the supporting words in evidence.
 
 <transcript>
 ${transcript}

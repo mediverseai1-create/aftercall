@@ -4,31 +4,31 @@ import Tabs from "@/components/Tabs";
 import { HeroVisual } from "@/components/visuals";
 
 const rows: RowData[] = [
-  { chip: "CRM", visual: "crm", title: "Keep deal records current without nagging anyone", text: "After each call AfterCall proposes updates to the deal, account and contacts, with the sentence that supports each one. You approve them in a click. Good data stops depending on who had a free evening.", ticks: ["Updates deals, accounts and contacts", "Every suggestion shows its evidence", "Export or webhook into your CRM"], example: "What changed on the Northwind deal since last Tuesday?" },
-  { chip: "Visibility", visual: "ask", title: "See where each deal actually stands", text: "Every transcript you add becomes part of a searchable history. Ask about buyers, blockers, risk, pipeline or your own habits, and get an answer that points back to the calls behind it.", ticks: ["Ask questions in everyday language", "Answers cite the calls they used", "Save the prompts you repeat"], example: "Which open deals have no agreed next step?" },
-  { chip: "Execution", visual: "email", title: "Clear the admin that slows your deals down", text: "The recap, the follow-up email, the task list and the brief for next time are drafted while the call is still fresh. You read, adjust and send from your own inbox.", ticks: ["Drafts in the tone you describe", "Your own summary and email templates", "Tasks created from what was promised"], example: "Write a short follow-up that answers the pricing question." },
-  { chip: "Judgement", visual: "play", title: "Choose the next move with more to go on", text: "AfterCall compares a live deal with the ones you have already won and lost, then suggests who to involve, what to resolve and where your time is best spent this week.", ticks: ["Learns from closed-won and closed-lost", "Flags single-threaded and stalled deals", "Turns patterns into repeatable plays"], example: "What did we do differently on the deals we won?" },
+  { chip: "Automate", visual: "crm", title: "Keep every deal record current, automatically", text: "After each call the AI proposes updates to the deal, account and contacts, with the exact sentence that supports each one. Teams approve in a click, so forecasts rest on complete data without manual entry.", ticks: ["Updates deals, accounts and contacts", "Every change shows its evidence", "Export or webhook into your CRM"], example: "What changed on the Northwind deal since last Tuesday?" },
+  { chip: "Analyze", visual: "ask", title: "See where each deal stands, backed by the conversations", text: "Every transcript joins a searchable deal history. Ask about buyers, blockers, risk or pipeline and receive an answer that cites the calls behind it, so leaders decide on evidence.", ticks: ["Ask in plain language", "Answers cite the calls they used", "Save the questions you repeat"], example: "Which open deals have no agreed next step?" },
+  { chip: "Execute", visual: "email", title: "Cut post-call admin to near zero", text: "The recap, follow-up email, task list and next-meeting brief are generated while the call is fresh. Reps recover selling hours and buyers hear back faster.", ticks: ["Drafts in your team's tone", "Custom summary and email templates", "Tasks created from what was promised"], example: "Write a short follow-up that answers the pricing question." },
+  { chip: "Decide", visual: "play", title: "Know the next move on every open deal", text: "AfterCall compares each live deal with your closed-won and closed-lost history, then ranks who to involve, what to resolve and where this week's effort pays back most.", ticks: ["Learns from closed-won and closed-lost", "Flags single-threaded and stalled deals", "Turns winning patterns into team plays"], example: "What did we do differently on the deals we won?" },
 ];
 
 export default function Home() {
   return (
     <>
-      <Hero chip="The call ends. The follow-through starts." title="Sell more, type a lot less." accent="Move deals on facts, not hunches."
-        text="AfterCall takes on the chores that pile up after meetings, like record updates, follow-up emails, proposals and recaps, and remembers past deals so it can show you what matters, what has moved and where to act in the ones still open.">
+      <Hero chip="AI-native revenue platform for B2B teams" title="AI that runs the work after every sales call." accent="Decisions made on evidence."
+        text="AfterCall analyzes every B2B sales conversation, identifies deals at risk of stalling, decides the next move and automates the follow-through: record updates, emails, tasks and briefs. Revenue teams recover selling time and see risk a full cycle sooner.">
         <HeroVisual />
       </Hero>
       <Band />
 
       <section className="bg-cream py-16 lg:py-24">
         <div className="wrap">
-          <Heading title="Deals go quiet in the gap" accent="between calls and admin" text="Reps get hours back, leaders see risk sooner, and what one person learns is there for everyone, so fewer good opportunities drift away unnoticed." />
+          <Heading title="Revenue leaks in the gap" accent="between the call and the record" text="Context is lost, follow-ups slip and risk stays invisible until the forecast call. AfterCall closes that gap with AI that works on every conversation, for every rep, every day." />
           <div className="mt-20"><Rows rows={rows} /></div>
           <div className="mt-16 flex justify-center"><Actions dark={false} /></div>
         </div>
       </section>
 
       <Section>
-        <Heading title="One call in, the follow-through done" text="Here is what a single conversation turns into. Pick an output to see it." />
+        <Heading title="One conversation in. Five business outputs out." text="Select an output to see what the AI produces from a single call." />
         <div className="mt-12">
           <Tabs tabs={[
             { name: "Summary", title: "A recap you can read in half a minute", text: "Outcome, pains, objections, people and next steps, laid out the same way every time.", points: ["Works with MEDDPICC, BANT or your own headings", "Editable before you share it"], visual: "summary", href: "/product/summaries" },
@@ -38,29 +38,24 @@ export default function Home() {
             { name: "Pipeline", title: "The whole board, up to date", text: "Stages, amounts and activity in one view, with totals calculated from your records.", points: ["Weighted and open value", "Drill into any deal"], visual: "pipeline", href: "/product/deal-pipeline" },
           ]} />
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {[["From transcript to follow-up in one sitting", "/walkthroughs/first-follow-up"], ["How to inspect a stalled deal before the forecast call", "/walkthroughs/stalled-deal"]].map(([t, h]) => (
-            <Link key={h} href={h} className="card flex items-center justify-between gap-4 hover:bg-cream"><span><span className="chip">Walkthrough · illustrative</span><span className="mt-2 block text-base font-semibold">{t}</span></span><span className="font-semibold text-blue">Details →</span></Link>
-          ))}
-        </div>
       </Section>
 
       <Section tone="navy">
-        <Heading dark title="Less admin. Fewer blind spots. For the whole team" />
+        <Heading dark title="One AI engine for every role in the revenue organization" />
         <div className="mt-12 grid border border-white/15 md:grid-cols-2">
-          {[["Reps", "Give your hours to buyers instead of notes and forms.", "account-executives"], ["CROs and VPs", "Read the state of the pipeline without asking for another update.", "sales-leaders"], ["Sales managers", "Find where someone needs help without replaying every recording.", "sales-managers"], ["RevOps", "Fuller, more consistent data without one more tool to police.", "revops"]].map(([t, d, s]) => (
+          {[["Account executives", "Recover hours every week from recaps, emails and record updates.", "account-executives"], ["CROs and sales leaders", "Read pipeline risk from evidence, not status updates.", "sales-leaders"], ["Sales managers", "Find the deals and calls that need intervention without replaying recordings.", "sales-managers"], ["RevOps", "Complete, consistent revenue data captured at the source.", "revops"]].map(([t, d, s]) => (
             <Link key={t} href={`/solutions/${s}`} className="group border-white/15 p-8 transition hover:bg-white/5 md:border md:-m-px">
               <h3 className="h3">{t}</h3>
-              <div className="mt-2 flex items-end justify-between gap-6"><p className="max-w-sm leading-6 text-white/75">{d}</p><span className="shrink-0 text-xs font-semibold">Learn More <span className="inline-block transition group-hover:translate-x-1">→</span></span></div>
+              <div className="mt-2 flex items-end justify-between gap-6"><p className="max-w-sm leading-6 text-white/75">{d}</p><span className="shrink-0 text-xs font-semibold"><span className="inline-block transition group-hover:translate-x-1">→</span></span></div>
             </Link>
           ))}
         </div>
       </Section>
 
       <Section>
-        <Heading title="Three things people ask first" text="Short, straight answers." />
+        <Heading title="What separates an AI revenue platform from a recorder" text="Three design decisions that make the output trustworthy." />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {[["Is this a call recorder?", "Not only. A recorder stops at the transcript. AfterCall keeps a memory of the deal, the pipeline and the rep, and acts on it.", "AfterCall vs Gong", "/compare/gong"], ["Can I just use a chatbot?", "You can, but it forgets your deals between chats. AfterCall supplies the history, the structure and the evidence each answer needs.", "AfterCall and Claude", "/compare/chatbots"], ["What makes it different?", "Numbers come from your records, not from the model. Every record change waits for your approval. Claims point back to a call.", "How the AI works", "/ai-sales-assistant"]].map(([q, a, l, h]) => (
+          {[["It acts on the conversation", "A recorder stops at the transcript. AfterCall keeps a memory of each deal, the pipeline and the rep, then analyzes it and acts.", "AfterCall and Gong", "/compare/gong"], ["It brings the context a chatbot lacks", "General assistants forget your deals between chats. AfterCall supplies the history, structure and evidence behind each answer.", "AfterCall and general chatbots", "/compare/chatbots"], ["It keeps numbers and control in your hands", "Totals come from your records, not from a model. Every record change waits for approval. Every claim points to a call.", "How the AI works", "/ai-sales-assistant"]].map(([q, a, l, h]) => (
             <div key={q} className="card bg-white p-7"><h3 className="h3">{q}</h3><p className="mt-3 leading-6 text-muted">{a}</p><Link href={h} className="mt-5 inline-block font-semibold text-blue">{l} →</Link></div>
           ))}
         </div>

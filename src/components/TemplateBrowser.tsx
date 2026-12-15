@@ -1,6 +1,3 @@
-"use client";
-import { useState } from "react";
-
 const T: [string, string, string][] = [
   ["Email", "Discovery recap", "Thank them, restate the problem in their words, list what each side will do with dates, and confirm the next meeting. Under 150 words."],
   ["Email", "Quiet thread nudge", "Refer to the last agreed step, add one useful item, and ask a question that can be answered in a line."],
@@ -29,23 +26,18 @@ const T: [string, string, string][] = [
 ];
 
 export default function TemplateBrowser() {
-  const [cat, setCat] = useState("All");
-  const [q, setQ] = useState("");
-  const [copied, setCopied] = useState("");
-  const list = T.filter(([c, n, b]) => (cat === "All" || c === cat) && (n + b).toLowerCase().includes(q.toLowerCase()));
   return (
-    <div>
-      <div className="flex flex-wrap items-center gap-2">
-        {["All", "Email", "Prompt", "Summary"].map((c) => <button key={c} onClick={() => setCat(c)} className={`cursor-pointer border px-4 py-2 ${cat === c ? "border-navy bg-navy text-white" : "border-line bg-white"}`}>{c}</button>)}
-        <input className="field ml-auto max-w-xs" placeholder="Search templates" aria-label="Search templates" value={q} onChange={(e) => setQ(e.target.value)} />
-      </div>
-      <div className="mt-6 grid gap-5 md:grid-cols-3">
-        {list.map(([c, n, b]) => (
-          <div key={n} className="card flex flex-col p-6"><span className="chip w-fit">{c}</span><h3 className="h3 mt-3">{n}</h3><p className="mt-2 flex-1 leading-6 text-muted">{b}</p>
-            <button className="btn-outline mt-4" onClick={async () => { await navigator.clipboard.writeText(b); setCopied(n); }}>{copied === n ? "Copied" : "Copy"}</button></div>
-        ))}
-        {!list.length && <p className="text-muted">No templates match.</p>}
-      </div>
+    <div className="space-y-14">
+      {["Email", "Prompt", "Summary"].map((c) => (
+        <div key={c}>
+          <h2 className="h2">{c} templates</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {T.filter(([k]) => k === c).map(([, n, b]) => (
+              <div key={n} className="card p-6"><h3 className="h3">{n}</h3><p className="mt-2 leading-6 text-muted">{b}</p></div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

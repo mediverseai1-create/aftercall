@@ -7,7 +7,7 @@ export function Window({ title, children }: { title: string; children: React.Rea
       <div className="flex items-center gap-1.5 bg-navy-2 px-3 py-2">
         {["#ff5f57", "#febc2e", "#28c840"].map((c) => <i key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}
         <span className="ml-3 truncate text-[11px] text-white/80">{title}</span>
-        <span className="ml-auto rounded bg-white/15 px-1.5 text-[10px] text-white">Sample data</span>
+        <span className="ml-auto rounded bg-white/15 px-1.5 text-[10px] text-white">Example</span>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </div>
@@ -34,7 +34,7 @@ export function HeroVisual() {
           </div>
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Pill>✉ Draft follow-up</Pill><Pill>▤ Prep my next call</Pill><Pill>◎ Check deal risk</Pill><Pill>⚡ Update records</Pill>
+          <Pill>Draft follow-up</Pill><Pill>Prep my next call</Pill><Pill>Check deal risk</Pill><Pill>Update records</Pill>
         </div>
       </div>
     </div>

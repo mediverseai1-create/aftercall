@@ -87,7 +87,7 @@ export function Cards({ items, cols = 3, cross }: { items: { title: string; text
             {cross && <span className="mb-5 grid h-9 w-9 place-items-center rounded-full bg-[#fee4e2] text-[#b42318]">✕</span>}
             <h3 className="h3">{x.title}</h3>
             <p className="mt-2 leading-6 text-muted">{x.text}</p>
-            {x.href && <span className="mt-4 inline-block font-semibold text-blue">Learn More →</span>}
+            {x.href && <span className="mt-4 inline-block font-semibold text-blue">→</span>}
           </>
         );
         return x.href
@@ -133,7 +133,7 @@ export function Stack() {
     { title: "Integrations", href: "/integrations", text: "Bring in transcripts, recordings and contact lists. Send updates back out as CSV, webhooks or Slack messages.", art: <div className="grid grid-cols-4 gap-2">{["Zoom", "Meet", "Teams", "Slack", "VTT", "CSV", "Zoho", "Hook"].map((x) => <span key={x} className="grid h-12 place-items-center border border-white/15 text-[11px] text-white">{x}</span>)}</div> },
     { title: "MCP", href: "/integrations#mcp", text: "Give your AI agents the same deal history your team sees, so their answers rest on what buyers actually said.", art: <div className="flex items-center justify-center gap-3 text-xs"><span className="bg-white px-3 py-2 text-ink">Your agent</span><span className="text-sky">⇄</span><span className="bg-sky px-3 py-2 text-navy">AfterCall</span></div> },
     { title: "API", href: "/integrations#api", text: "Read deals and calls, or push transcripts in from your own tools, with workspace API keys.", art: <pre className="overflow-hidden text-[11px] leading-5 text-sky">{"POST /api/v1/calls\nAuthorization: Bearer ac_…\n{ \"title\": \"Discovery\",\n  \"transcript\": \"…\" }"}</pre> },
-    { title: "Security and control", href: "/security", text: "Row-level isolation between workspaces, encrypted connections, role-based access and revocable keys.", art: <div className="text-center text-4xl text-sky">⛨</div> },
+    { title: "Security and control", href: "/security", text: "Row-level isolation between workspaces, encrypted connections, role-based access and revocable keys.", art: <div className="text-center font-mono text-2xl text-sky">Workspace isolation</div> },
   ];
   return (
     <section className="bg-paper py-20">
@@ -145,7 +145,7 @@ export function Stack() {
               <div className="grid h-52 place-content-center bg-navy grid-texture p-6">{x.art}</div>
               <h3 className="mt-5 text-lg font-semibold">{x.title}</h3>
               <p className="mt-2 leading-6 text-muted">{x.text}</p>
-              <span className="mt-3 inline-block font-semibold text-blue group-hover:underline">Learn More →</span>
+              <span className="mt-3 inline-block font-semibold text-blue group-hover:underline">→</span>
             </Link>
           ))}
         </div>
@@ -154,7 +154,7 @@ export function Stack() {
   );
 }
 
-export function Cta({ title = "Try AfterCall on your next call", text = "Less typing after the meeting, fewer guesses before the next one." }: { title?: string; text?: string }) {
+export function Cta({ title = "Put AI to work on your revenue", text = "Create a workspace and have your first call analyzed in minutes." }: { title?: string; text?: string }) {
   return (
     <section className="bg-cream py-16">
       <div className="wrap">

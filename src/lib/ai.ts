@@ -9,7 +9,7 @@ const SYSTEM = "You are AfterCall, a careful sales assistant. Use only the mater
 
 export async function generate(parts: Part[], schema?: object): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new AiError("AI is not configured yet. Add GEMINI_API_KEY to the server environment.");
+  if (!key) throw new AiError("AI analysis is temporarily unavailable. Try again shortly.");
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: SYSTEM }] },
     contents: [{ role: "user", parts }],

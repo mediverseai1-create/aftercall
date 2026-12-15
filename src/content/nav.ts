@@ -2,27 +2,27 @@ export type NavLink = { label: string; href: string; note?: string };
 export type NavColumn = { title: string; blurb?: string; links: NavLink[] };
 
 export const productMenu: NavColumn[] = [
-  { title: "AfterCall", blurb: "Your post-call sales assistant", links: [
-    { label: "Overview", href: "/ai-sales-assistant", note: "What an AI sales assistant does" },
-    { label: "Ask AfterCall", href: "/product/ask", note: "Questions answered from your own deals" },
+  { title: "AfterCall", blurb: "The AI revenue engine", links: [
+    { label: "Overview", href: "/ai-sales-assistant", note: "How the AI engine works" },
+    { label: "Ask AfterCall", href: "/product/ask", note: "Answers cited from your deals" },
     { label: "Integrations", href: "/integrations", note: "Transcripts in, updates out" },
     { label: "Security", href: "/security", note: "How your data is handled" },
   ] },
-  { title: "Intelligence", blurb: "Understand every deal", links: [
+  { title: "Intelligence", blurb: "Analyze every deal", links: [
     { label: "Deal inspection", href: "/product/deal-inspection" },
     { label: "Coaching and performance", href: "/product/coaching" },
     { label: "Buyer needs and intent", href: "/product/buyer-intelligence" },
     { label: "Competitor intelligence", href: "/product/competitor-intelligence" },
     { label: "Sales plays", href: "/product/sales-plays" },
   ] },
-  { title: "Execution", blurb: "Clear the admin", links: [
+  { title: "Execution", blurb: "Automate the follow-through", links: [
     { label: "Pre-meeting briefs", href: "/product/pre-meeting-briefs" },
     { label: "Call summaries", href: "/product/summaries" },
     { label: "Follow-up emails", href: "/product/follow-up-emails" },
     { label: "CRM autofill", href: "/product/crm-autofill" },
     { label: "AI tasks", href: "/product/tasks" },
   ] },
-  { title: "Workspace", blurb: "One place to work a deal", links: [
+  { title: "Workspace", blurb: "One workspace per deal", links: [
     { label: "Deal pipeline", href: "/product/deal-pipeline" },
     { label: "Deal workspace", href: "/product/deal-workspace" },
     { label: "Sharing and collaboration", href: "/product/sharing" },
@@ -31,18 +31,17 @@ export const productMenu: NavColumn[] = [
 ];
 
 export const servicesMenu: NavLink[] = [
-  { label: "Account executives", href: "/solutions/account-executives", note: "Spend the afternoon selling, not typing" },
-  { label: "Sales managers", href: "/solutions/sales-managers", note: "Coach from evidence" },
+  { label: "Account executives", href: "/solutions/account-executives", note: "Recover selling hours" },
+  { label: "Sales managers", href: "/solutions/sales-managers", note: "Coach from call evidence" },
   { label: "Customer success", href: "/solutions/customer-success", note: "Handoffs that keep the context" },
-  { label: "Sales leaders", href: "/solutions/sales-leaders", note: "Inspect pipeline without status meetings" },
-  { label: "RevOps", href: "/solutions/revops", note: "Cleaner records with less chasing" },
+  { label: "Sales leaders", href: "/solutions/sales-leaders", note: "Forecast from evidence" },
+  { label: "RevOps", href: "/solutions/revops", note: "Complete data at the source" },
 ];
 
 export const resourcesMenu: NavColumn[] = [
   { title: "Company", links: [
     { label: "About us", href: "/about", note: "Why AfterCall exists" },
-    { label: "Careers", href: "/careers", note: "Work on this with us" },
-    { label: "Early customers", href: "/customers", note: "Help shape the product" },
+    { label: "Security", href: "/security", note: "How customer data is protected" },
   ] },
   { title: "Learn", links: [
     { label: "Resource hub", href: "/resources", note: "Everything in one place" },
@@ -59,18 +58,8 @@ export const resourcesMenu: NavColumn[] = [
 ];
 
 export const footerColumns: NavColumn[][] = [
-  [{ title: "Intelligence", links: [{ label: "Ask AfterCall", href: "/product/ask" }, ...productMenu[1].links] }],
-  [{ title: "Execution", links: productMenu[2].links }],
-  [{ title: "Workspace", links: productMenu[3].links }],
-  [
-    { title: "Use cases", links: servicesMenu.map(({ label, href }) => ({ label, href })) },
-  ],
-  [
-    { title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Referral", href: "/referral" }, { label: "Press", href: "/press" }, { label: "Contact", href: "/contact" }] },
-    { title: "Resources", links: [
-      { label: "Template library", href: "/templates" }, { label: "Comparisons", href: "/compare" }, { label: "Glossary", href: "/glossary" },
-      { label: "Zoho and AfterCall", href: "/integrations/zoho" }, { label: "FAQs", href: "/faq" }, { label: "Security", href: "/security" },
-      { label: "Help centre", href: "/help" }, { label: "Subscription agreement", href: "/legal/msa" },
-    ] },
-  ],
+  [{ title: "Product", links: [{ label: "AI sales assistant", href: "/ai-sales-assistant" }, { label: "Ask AfterCall", href: "/product/ask" }, { label: "Deal inspection", href: "/product/deal-inspection" }, { label: "CRM autofill", href: "/product/crm-autofill" }, { label: "Follow-up emails", href: "/product/follow-up-emails" }, { label: "Pricing", href: "/pricing" }] }],
+  [{ title: "Solutions", links: servicesMenu.map(({ label, href }) => ({ label, href })) }],
+  [{ title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Security", href: "/security" }, { label: "Integrations", href: "/integrations" }, { label: "Comparisons", href: "/compare" }] }],
+  [{ title: "Learn", links: [{ label: "Resource hub", href: "/resources" }, { label: "Blog", href: "/blog" }, { label: "Help centre", href: "/help" }, { label: "FAQs", href: "/faq" }, { label: "Glossary", href: "/glossary" }] }],
 ];

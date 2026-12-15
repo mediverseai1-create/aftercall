@@ -36,7 +36,7 @@ export default async function Deals({ searchParams }: { searchParams: Promise<Re
         </div>
       ) : (
         <div className="overflow-x-auto border border-line bg-white"><table className="table-a min-w-[800px]"><thead><tr><th>Deal</th><th>Stage</th><th>Amount</th><th>Close</th><th>Last call</th><th>Risks</th></tr></thead>
-          <tbody>{deals.map((d) => <tr key={d.id}><td><Link className="font-semibold text-blue" href={`/app/deals/${d.id}`}>{d.name}</Link></td><td>{d.stage}</td><td>{money(d.amount, s.org.currency)}</td><td>{d.close_date ?? "—"}</td><td>{d.lastCall ?? "—"}</td><td className="text-xs">{d.risks.join(", ") || "—"}</td></tr>)}</tbody></table></div>
+          <tbody>{deals.map((d) => <tr key={d.id}><td><Link className="font-semibold text-blue" href={`/app/deals/${d.id}`}>{d.name}</Link></td><td>{d.stage}</td><td>{money(d.amount, s.org.currency)}</td><td>{d.close_date ?? "n/a"}</td><td>{d.lastCall ?? "n/a"}</td><td className="text-xs">{d.risks.join(", ") || "n/a"}</td></tr>)}</tbody></table></div>
       )}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel title="New deal">

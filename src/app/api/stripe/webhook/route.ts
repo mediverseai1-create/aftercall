@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 // The only place a paid plan is granted. Redirects back from checkout are never trusted.
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return NextResponse.json({ error: "Webhook not configured" }, { status: 503 });
+  if (!secret) return NextResponse.json({ error: "Unavailable" }, { status: 503 });
   const payload = await req.text();
   if (!verifyStripe(payload, req.headers.get("stripe-signature") ?? "", secret)) return NextResponse.json({ error: "Bad signature" }, { status: 400 });
 

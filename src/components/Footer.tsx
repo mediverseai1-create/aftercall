@@ -8,9 +8,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div>
             <p className="text-lg font-bold">AfterCall</p>
-            <p className="mt-3 max-w-xs text-[13px] leading-6 text-white/75">
-              AfterCall handles what comes after a sales conversation: the notes, the email, the record updates and the next step, written in your voice for you to check.
-            </p>
+            <p className="mt-3 max-w-xs text-[13px] leading-6 text-white/75">The AI revenue platform for B2B sales teams. Analysis, decisions and follow-through for every conversation.</p>
           </div>
           {footerColumns.map((stack, i) => (
             <div key={i} className="space-y-8">
@@ -26,11 +24,11 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-8 text-xs">
-          <p>© Copyright {new Date().getFullYear()} AfterCall, All Rights Reserved</p>
+          <p>Copyright {new Date().getFullYear()} AfterCall. All rights reserved.</p>
           <p className="flex gap-6">
             <Link href="/legal/privacy">Privacy Policy</Link>
             <Link href="/legal/cookies">Cookies</Link>
-            <Link href="/legal/terms">Terms &amp; Conditions</Link>
+            <Link href="/legal/terms">Terms of Service</Link>
           </p>
         </div>
       </div>

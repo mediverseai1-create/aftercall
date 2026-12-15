@@ -21,7 +21,7 @@ export default function Tabs({ tabs, auto = false }: { tabs: Tab[]; auto?: boole
           <h3 className="serif text-[28px] leading-9">{t.title}</h3>
           <p className="lead mt-3 text-muted">{t.text}</p>
           <ul className="mt-5 space-y-2">{t.points.map((p) => <li key={p}>✓ {p}</li>)}</ul>
-          {t.href && <Link href={t.href} className="mt-6 inline-block font-semibold text-blue">Learn More →</Link>}
+          {t.href && <Link href={t.href} className="mt-6 inline-block font-semibold text-blue">→</Link>}
           <div className="mt-6 flex gap-2">
             <button className="h-9 w-9 cursor-pointer border border-line bg-white" aria-label="Previous" onClick={() => setI((i + tabs.length - 1) % tabs.length)}>←</button>
             <button className="h-9 w-9 cursor-pointer border border-line bg-white" aria-label="Next" onClick={() => setI((i + 1) % tabs.length)}>→</button>

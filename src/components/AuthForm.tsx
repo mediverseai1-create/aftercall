@@ -5,9 +5,9 @@ import { authenticate } from "@/app/actions/auth";
 import { Logo } from "./Logo";
 
 const copy = {
-  login: ["Welcome back", "Sign in to your workspace.", "Sign in"],
-  signup: ["Create your workspace", "Free to start. No card needed.", "Create account"],
-  forgot: ["Reset your password", "We will email you a link.", "Send reset link"],
+  login: ["Welcome back", "Log in to your revenue workspace.", "Log in"],
+  signup: ["Create your workspace", "Start free. No card required.", "Sign up"],
+  forgot: ["Reset your password", "We will email you a secure link.", "Send reset link"],
   reset: ["Choose a new password", "At least 8 characters.", "Save password"],
 } as const;
 
@@ -25,7 +25,7 @@ export default function AuthForm({ mode, next, plan, notice }: { mode: keyof typ
           <form action={action} className="mt-8 space-y-4">
             <input type="hidden" name="mode" value={mode} /><input type="hidden" name="next" value={next ?? ""} /><input type="hidden" name="plan" value={plan ?? ""} />
             {mode === "signup" && (<>
-              <label className="block"><span className="label">Your name</span><input className="field" name="name" autoComplete="name" required /></label>
+              <label className="block"><span className="label">Full name</span><input className="field" name="name" autoComplete="name" required /></label>
               <label className="block"><span className="label">Company</span><input className="field" name="company" autoComplete="organization" /></label>
             </>)}
             {mode !== "reset" && <label className="block"><span className="label">Email</span><input className="field" type="email" name="email" autoComplete="email" required /></label>}
@@ -35,15 +35,15 @@ export default function AuthForm({ mode, next, plan, notice }: { mode: keyof typ
             <button className="btn-navy w-full" disabled={pending}>{pending ? "Working…" : cta}</button>
           </form>
           <p className="mt-6 flex flex-wrap justify-between gap-2 text-muted">
-            {mode === "login" ? <><Link href="/forgot-password" className="text-blue">Forgot password?</Link><Link href="/signup" className="text-blue">Create an account</Link></> : <Link href="/login" className="text-blue">Back to sign in</Link>}
+            {mode === "login" ? <><Link href="/forgot-password" className="text-blue">Forgot password?</Link><Link href="/signup" className="text-blue">Sign up</Link></> : <Link href="/login" className="text-blue">Back to log in</Link>}
           </p>
           {mode === "signup" && <p className="mt-4 text-xs text-muted">By creating an account you agree to the <Link href="/legal/terms" className="underline">terms</Link> and <Link href="/legal/privacy" className="underline">privacy policy</Link>.</p>}
         </div>
       </div>
       <div className="relative hidden place-content-center bg-navy p-12 text-white lg:grid">
         <div className="grid-texture fade-grid absolute inset-0" />
-        <p className="serif relative max-w-md text-4xl leading-tight">The call is over. <span className="text-sky">The follow-through is ready.</span></p>
-        <ul className="relative mt-8 space-y-3 text-white/80"><li>✓ Summaries with next steps</li><li>✓ Drafted follow-up emails</li><li>✓ Record updates you approve</li></ul>
+        <p className="serif relative max-w-md text-4xl leading-tight">AI that runs the work after every sales call. <span className="text-sky">Decisions made on evidence.</span></p>
+        <ul className="relative mt-8 space-y-3 text-white/80"><li>Every call analyzed and summarized</li><li>Deal risk flagged before it stalls</li><li>Follow-up and record updates automated</li></ul>
       </div>
     </div>
   );

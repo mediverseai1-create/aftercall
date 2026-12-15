@@ -72,7 +72,7 @@ export default function Header() {
           </nav>
         </div>
         <div className="hidden items-center gap-2.5 lg:flex">
-          <Link href="/login" className="mr-4 text-white hover:text-sky">Login</Link>
+          <Link href="/login" className="mr-4 text-white hover:text-sky">Log in</Link>
           <Link href="/signup" className="btn-white">Sign up</Link>
         </div>
         <button className="grid h-10 w-10 place-items-center rounded border border-white text-xl text-white lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu" aria-expanded={mobile}>
@@ -89,7 +89,7 @@ export default function Header() {
           ))}
           <Link href="/pricing" className="block border-b border-line py-3 text-base font-medium">Pricing</Link>
           <Link href="/about" className="block border-b border-line py-3 text-base font-medium">About</Link>
-          <Link href="/login" className="block py-3 text-base font-medium">Login</Link>
+          <Link href="/login" className="block py-3 text-base font-medium">Log in</Link>
           <div className="flex flex-wrap gap-3 py-3">
             <Link href="/signup" className="btn-navy">Sign up</Link>
           </div>

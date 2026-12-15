@@ -32,7 +32,7 @@ export default async function Analytics() {
     <>
       <Title title="Analytics" sub="All figures are calculated from your records." />
       <div className="mb-6 grid gap-4 sm:grid-cols-4">
-        {[["Won value", money(m.wonValue, s.org.currency)], ["Win rate", m.winRate === null ? "—" : `${m.winRate}%`], ["Calls", String(calls.data?.length ?? 0)], ["Tasks completed", `${done} / ${tasks.data?.length ?? 0}`]].map(([a, b]) => <div key={a} className="card"><p className="text-xs text-muted">{a}</p><p className="serif mt-1 text-3xl">{b}</p></div>)}
+        {[["Won value", money(m.wonValue, s.org.currency)], ["Win rate", m.winRate === null ? "n/a" : `${m.winRate}%`], ["Calls", String(calls.data?.length ?? 0)], ["Tasks completed", `${done} / ${tasks.data?.length ?? 0}`]].map(([a, b]) => <div key={a} className="card"><p className="text-xs text-muted">{a}</p><p className="serif mt-1 text-3xl">{b}</p></div>)}
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Value by stage"><Bars data={m.byStage.map((x) => [x.stage, x.value])} format={(n) => money(n, s.org.currency)} /></Panel>

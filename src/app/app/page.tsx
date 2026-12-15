@@ -55,7 +55,7 @@ export default async function Home() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        {[["Open pipeline", money(m.openValue, s.org.currency), `${m.openCount} deals`], ["Weighted", money(m.weightedValue, s.org.currency), "by stage probability"], ["Win rate", m.winRate === null ? "—" : `${m.winRate}%`, `${m.wonCount} won, ${m.lostCount} lost`]].map(([a, b, c]) => <div key={a} className="card"><p className="text-xs text-muted">{a}</p><p className="serif mt-1 text-3xl">{b}</p><p className="text-xs text-muted">{c}</p></div>)}
+        {[["Open pipeline", money(m.openValue, s.org.currency), `${m.openCount} deals`], ["Weighted", money(m.weightedValue, s.org.currency), "by stage probability"], ["Win rate", m.winRate === null ? "n/a" : `${m.winRate}%`, `${m.wonCount} won, ${m.lostCount} lost`]].map(([a, b, c]) => <div key={a} className="card"><p className="text-xs text-muted">{a}</p><p className="serif mt-1 text-3xl">{b}</p><p className="text-xs text-muted">{c}</p></div>)}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

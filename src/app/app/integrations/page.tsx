@@ -1,4 +1,5 @@
 import { addWebhook, createApiKey, revokeKey, saveSlack } from "@/app/actions/app";
+import { siteUrl } from "@/lib/site";
 import { ActionForm, Submit } from "@/components/app/ui";
 import { Delete, Field, Panel, Title } from "@/components/app/server";
 import { getSession } from "@/lib/session";
@@ -6,7 +7,7 @@ import { getSession } from "@/lib/session";
 export default async function Integrations() {
   const s = await getSession();
   const [keys, hooks] = s.isAdmin ? await Promise.all([s.db.from("api_keys").select("id,name,prefix,revoked,created_at").order("created_at", { ascending: false }), s.db.from("webhooks").select("*").order("created_at")]) : [{ data: [] }, { data: [] }];
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const site = await siteUrl();
   return (
     <>
       <Title title="Integrations" sub={s.isAdmin ? "Connect AfterCall to the rest of your stack." : "Only admins can change integrations."} />

@@ -5,7 +5,7 @@ import { moreLegal } from "./legalMore";
 export type Article = { slug: string; title: string; tag: string; summary: string; body: string };
 
 export const posts: Article[] = [
-  { slug: "follow-up-within-the-hour", tag: "Follow-up", title: "What belongs in a follow-up sent within the hour", summary: "Four parts, in order, and what to leave out.", body: `A follow-up has one job: make the next step easy. Speed helps, but only if the note is specific.
+  { slug: "follow-up-within-the-hour", tag: "Follow-up", title: "What belongs in a follow-up sent within the hour", summary: "Four parts, in order, and what to omit.", body: `A follow-up has one job: make the next step easy. Speed helps, but only if the note is specific.
 
 ## Open with their problem
 Start with the thing they said was costing them time or money, in their words. It shows you listened and frames everything after it.
@@ -20,7 +20,7 @@ If something could not be answered on the call, answer it or say when you will.
 
 ## Cut the rest
 Skip the company history and the feature list. A short message gets read on a phone, between meetings.` },
-  { slug: "single-threaded-deals", tag: "Pipeline", title: "Spotting a single-threaded deal early", summary: "One friendly contact is not a buying group.", body: `A deal with one contact depends on one calendar, one opinion and one job staying the same.
+  { slug: "single-threaded-deals", tag: "Pipeline", title: "Spotting a single-threaded deal early", summary: "One engaged contact is not a buying committee.", body: `A deal with one contact depends on one calendar, one opinion and one job staying the same.
 
 ## Signs to watch
 - Every meeting has the same single attendee
@@ -112,7 +112,7 @@ export const playbook: [string, string][] = [
 
 export const glossary: [string, string][] = [
   ["Account", "A company you sell to, with its contacts and deals."], ["Account executive", "The seller who owns an opportunity through to signature."], ["ARR", "Annual recurring revenue."],
-  ["BANT", "Budget, authority, need and timeline: a simple qualification check."], ["Battlecard", "Short notes on how to handle a competitor."], ["Buying committee", "The people who influence or approve a purchase."],
+  ["BANT", "Budget, authority, need and timeline: a qualification framework."], ["Battlecard", "Short notes on how to handle a competitor."], ["Buying committee", "The people who influence or approve a purchase."],
   ["CAC", "Customer acquisition cost: sales and marketing spend per new customer."], ["Champion", "Someone inside the buyer who argues for you."], ["Churn", "Customers or revenue lost in a period."], ["Close date", "The date a deal is expected to be decided."],
   ["CRM", "Software that stores customer and deal records."], ["Decision criteria", "What the buyer will judge options against."], ["Decision process", "The steps and people between interest and signature."], ["Discovery", "Early conversations to understand the problem."],
   ["Economic buyer", "The person who controls the money."], ["Forecast", "An estimate of revenue expected in a period."], ["Gatekeeper", "Someone who controls access to a decision maker."], ["ICP", "Ideal customer profile: who benefits most from what you sell."],

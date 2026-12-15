@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { siteUrl } from "@/lib/site";
 import { configured, supabaseServer } from "@/lib/supabase";
 
 export async function GET(req: NextRequest) {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
+  const base = (await siteUrl()) || req.nextUrl.origin;
   const code = req.nextUrl.searchParams.get("code");
   const next = req.nextUrl.searchParams.get("next") ?? "/app";
   const safe = /^\/(app|reset-password)([/?][\w\-/=&]*)?$/.test(next) ? next : "/app";

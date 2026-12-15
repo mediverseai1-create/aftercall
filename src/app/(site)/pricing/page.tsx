@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Cards, Cta, Faq, Heading, Section } from "@/components/sections";
 import { CREDIT_COST, PLAN_LIST } from "@/lib/plans";
 
-export const metadata: Metadata = { title: "Pricing", description: "Flat monthly workspace plans for AfterCall." };
+export const metadata: Metadata = { title: "Pricing", description: "Flat monthly workspace plans for the AfterCall AI revenue platform." };
 
 type Cell = boolean | string;
 const table: [string, [string, Cell[]][]][] = [
@@ -13,7 +13,7 @@ const table: [string, [string, Cell[]][]][] = [
   ["Workspace", [["Custom templates", [false, true, true, true]], ["Collections", [false, false, true, true]], ["Slack delivery", [false, true, true, true]], ["Webhooks, API, MCP", [false, false, true, true]]]],
   ["Support", [["Help centre", [true, true, true, true]], ["Priority support", [false, false, false, true]], ["Data import help", [false, false, false, true]]]],
 ];
-const mark = (c: Cell) => (c === true ? <span className="text-blue">✓</span> : c === false ? <span className="text-muted">—</span> : c);
+const mark = (c: Cell) => (c === true ? <span className="text-blue">✓</span> : c === false ? <span className="text-muted">No</span> : c);
 
 export default function Pricing() {
   return (
@@ -22,9 +22,9 @@ export default function Pricing() {
         <div className="grid-texture fade-grid absolute inset-y-0 right-0 w-1/2" />
         <div className="wrap relative py-16">
           <span className="chip-dark rounded-full text-xs uppercase">Pricing</span>
-          <h1 className="h1 mt-4 lg:text-[48px]">Pay for the time you get back</h1>
-          <p className="lead mt-4">One flat price per workspace each month. No setup fee and no add-on modules.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="btn-ghost">Get started for free</Link><Link href="/contact" className="btn-white">Talk to us</Link></div>
+          <h1 className="h1 mt-4 lg:text-[48px]">One flat price per workspace. AI that scales with your pipeline.</h1>
+          <p className="lead mt-4">Predictable monthly pricing with no setup fee and no add-on modules. Start free and upgrade when call volume demands it.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/signup" className="btn-white">Sign up</Link></div>
         </div>
       </section>
 
@@ -36,15 +36,14 @@ export default function Pricing() {
               <p className="mt-2 min-h-12 text-muted">{p.blurb}</p>
               <p className="serif mt-5 text-[42px]">${p.price}<span className="ml-2 font-sans text-xs text-muted">USD / month / workspace</span></p>
               <p className="text-xs text-muted">{p.credits.toLocaleString("en-US")} credits a month</p>
-              <Link href={p.price ? `/signup?plan=${p.id}` : "/signup"} className={`${p.popular ? "btn-navy" : "btn-outline"} mt-5 w-full`}>{p.price ? `Choose ${p.name}` : "Get started for free"}</Link>
+              <Link href={p.price ? `/signup?plan=${p.id}` : "/signup"} className={`${p.popular ? "btn-navy" : "btn-outline"} mt-5 w-full`}>{p.price ? "Sign up" : "Sign up"}</Link>
               <ul className="mt-6 space-y-3 border-t border-line pt-5">{p.features.map((f) => <li key={f} className="flex gap-2.5"><span className="text-[#f79009]">✓</span>{f}</li>)}</ul>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-center text-xs text-muted">Payments are handled by Stripe. A paid plan switches on once Stripe confirms the payment.</p>
+        <p className="mt-4 text-center text-xs text-muted">Payments are processed by Stripe. A paid plan activates as soon as Stripe confirms the payment.</p>
 
-        <details className="mt-10">
-          <summary className="btn-outline mx-auto flex w-fit list-none">Compare plans ▾</summary>
+        <div className="mt-16"><h2 className="h2 text-center">Compare plans</h2>
           <div className="mt-8 overflow-x-auto bg-white">
             <table className="table-a min-w-[720px]">
               <thead className="bg-white"><tr><th>Feature</th>{PLAN_LIST.map((p) => <th key={p.id}>{p.name} · ${p.price}</th>)}</tr></thead>
@@ -55,14 +54,13 @@ export default function Pricing() {
                 </tbody>
               ))}
             </table>
-          </div>
-        </details>
+          </div></div>
       </Section>
 
       <Section tone="white">
         <Heading title="Included on every plan" />
         <div className="mt-12"><Cards cols={4} items={[
-          { title: "Call summaries", text: "A consistent recap for each call you add." }, { title: "Email drafts", text: "Follow-ups written from what was said." },
+          { title: "Call summaries", text: "A structured recap of every call, in the same format each time." }, { title: "Email drafts", text: "Follow-ups written from what was said." },
           { title: "Tasks", text: "Promises captured with owners and dates." }, { title: "Record suggestions", text: "Field updates with quotes, applied on approval." },
           { title: "Ask AfterCall", text: "Questions answered from your deal history." }, { title: "Pre-meeting briefs", text: "A one-page catch-up before the next call." },
           { title: "Pipeline", text: "Board, table and computed totals." }, { title: "CSV in and out", text: "Your data stays portable." },
@@ -70,7 +68,7 @@ export default function Pricing() {
       </Section>
 
       <Section tone="cream">
-        <Heading chip="AI credits" title="How do credits work?" text="Things you ask for use credits. Work AfterCall does automatically when a call is processed does not." />
+        <Heading chip="AI credits" title="Credits meter the AI work you request on demand" text="Automatic call processing does not consume credits. Questions, briefs, reviews and plans do." />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           <div className="card p-7"><h3 className="h3">Uses credits</h3><ul className="mt-4 space-y-2">{[["Ask AfterCall question", CREDIT_COST.ask], ["Pre-meeting brief", CREDIT_COST.brief], ["Coaching review", CREDIT_COST.coaching], ["Next-move plan", CREDIT_COST.play], ["Business case", CREDIT_COST.business_case], ["Email rewrite", CREDIT_COST.rewrite]].map(([a, b]) => <li key={a} className="flex justify-between border-b border-line pb-2"><span>{a}</span><b>{b}</b></li>)}</ul></div>
           <div className="card p-7"><h3 className="h3">Does not use credits</h3><ul className="mt-4 space-y-2">{["Call summaries", "First follow-up draft per call", "Task capture", "Record suggestions", "Pipeline and analytics"].map((x) => <li key={x} className="border-b border-line pb-2">{x}</li>)}</ul></div>
@@ -78,8 +76,8 @@ export default function Pricing() {
       </Section>
 
       <Section>
-        <Heading title="Already recording calls elsewhere?" text="Keep your recorder and feed AfterCall the transcript, or replace your note-taker if audio upload is enough." />
-        <div className="mt-8 text-center"><Link href="/compare" className="btn-outline">See comparisons</Link></div>
+        <Heading title="Already recording calls elsewhere?" text="Keep your recorder and feed AfterCall the transcript, or replace your note-taker with audio upload." />
+        <div className="mt-8 text-center"><Link href="/compare" className="font-semibold text-blue">See how AfterCall compares →</Link></div>
       </Section>
 
       <Section tone="white">
@@ -90,7 +88,7 @@ export default function Pricing() {
           ["What happens if I run out of credits?", "Credit-based actions pause until the next month or an upgrade. Your data stays available."],
           ["Do unused credits roll over?", "No, they reset on the first of each month."],
           ["Is there annual billing?", "Not yet. Plans are monthly."],
-          ["How do I cancel?", "Contact us or use the link in your Stripe receipt. You move to Free when the subscription ends."],
+          ["How do I cancel?", "Use the link in your Stripe receipt. The workspace returns to the Free plan when the subscription ends."],
         ]} /></div>
       </Section>
       <Cta />

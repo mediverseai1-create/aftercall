@@ -75,7 +75,7 @@ export function Shell({ children, org, plan, used, limit, unread, signOut }: { c
           <button className="text-xl lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">≡</button>
           <p className="truncate font-semibold">{org}</p>
           <Link href="/app/calls/new" className="btn-navy ml-auto !h-9 !px-3">+ Add a call</Link>
-          <Link href="/app/notifications" className="relative px-2" aria-label={`Notifications, ${unread} unread`}>🔔{unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-[#b42318] px-1.5 text-[10px] text-white">{unread}</span>}</Link>
+          <Link href="/app/notifications" className="relative px-2" aria-label={`Notifications, ${unread} unread`}>Alerts{unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-[#b42318] px-1.5 text-[10px] text-white">{unread}</span>}</Link>
           <form action={signOut}><button className="cursor-pointer text-muted hover:text-ink">Log out</button></form>
         </header>
         <main className="mx-auto max-w-6xl p-4 lg:p-8">{children}</main>

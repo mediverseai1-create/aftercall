@@ -28,7 +28,6 @@ Manual activation, if needed (SQL editor):
 update subscriptions set plan = 'pro', status = 'active' where org_id = '<workspace id>';
 ```
 
-Form submissions (contact, demo and similar) are stored in the `lead_requests` table. No email is sent.
 
 ## Before launch
 - Have the legal pages reviewed and add your company details.

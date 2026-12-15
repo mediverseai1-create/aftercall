@@ -26,7 +26,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
             <ul className="mt-3 flex-1 space-y-1 text-muted">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
             {s.plan.id === p.id ? <p className="btn-outline mt-4">Current plan</p>
               : p.link && s.isAdmin && s.plan.id === "free" ? <a className="btn-navy mt-4" href={payLink(p.link)}>Upgrade to {p.name}</a>
-              : p.price > 0 && <p className="mt-4 text-center text-xs text-muted">{!s.isAdmin ? "Ask an admin to change plan." : !p.link ? "Payment link not configured." : "To switch from a paid plan, contact us so you are not billed twice."}</p>}
+              : p.price > 0 && <p className="mt-4 text-center text-xs text-muted">{!s.isAdmin ? "Ask an admin to change plan." : !p.link ? "Checkout is unavailable for this plan right now." : "Cancel your current subscription from its Stripe receipt before switching, so you are not billed twice."}</p>}
           </div>
         ))}
       </div>

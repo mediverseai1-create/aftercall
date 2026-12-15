@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footerColumns } from "@/content/nav";
+import { Logo } from "./Logo";
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div>
-            <p className="text-lg font-bold">AfterCall</p>
+            <Link href="/" aria-label="AfterCall home"><Logo light /></Link>
             <p className="mt-3 max-w-xs text-[13px] leading-6 text-white/75">The AI revenue platform for B2B sales teams. Analysis, decisions and follow-through for every conversation.</p>
           </div>
           {footerColumns.map((stack, i) => (

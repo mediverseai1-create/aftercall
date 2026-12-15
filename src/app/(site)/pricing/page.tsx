@@ -11,7 +11,7 @@ const table: [string, [string, Cell[]][]][] = [
   ["Limits", [["Processed calls per month", PLAN_LIST.map((p) => String(p.calls))], ["AI credits per month", PLAN_LIST.map((p) => p.credits.toLocaleString("en-US"))], ["Users", PLAN_LIST.map((p) => String(p.seats))]]],
   ["Automations", [["Summaries and tasks", [true, true, true, true]], ["Follow-up email drafts", [true, true, true, true]], ["Record suggestions", [true, true, true, true]], ["Ask AfterCall", [true, true, true, true]], ["Pre-meeting briefs", [true, true, true, true]], ["Coaching reviews and plays", [false, false, true, true]]]],
   ["Workspace", [["Custom templates", [false, true, true, true]], ["Collections", [false, false, true, true]], ["Slack delivery", [false, true, true, true]], ["Webhooks, API, MCP", [false, false, true, true]]]],
-  ["Support", [["Help centre", [true, true, true, true]], ["Priority support", [false, false, false, true]], ["Data import help", [false, false, false, true]]]],
+  ["Support", [["Help center", [true, true, true, true]], ["Priority support", [false, false, false, true]], ["Data import help", [false, false, false, true]]]],
 ];
 const mark = (c: Cell) => (c === true ? <span className="text-blue">✓</span> : c === false ? <span className="text-muted">No</span> : c);
 

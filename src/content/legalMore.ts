@@ -20,7 +20,7 @@ Upload only conversations and data you have the right to process, with any conse
 ## Do not
 - Attempt to reach another workspace's data
 - Probe, overload or disrupt the service
-- Share API keys outside your organisation
+- Share API keys outside your organization
 - Use output to deceive, harass or discriminate
 - Upload special categories of personal data unless you have a lawful basis and need to
 

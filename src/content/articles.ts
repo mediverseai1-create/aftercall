@@ -1,69 +1,13 @@
 // Blog posts, walkthroughs, legal pages and glossary. Body format: "## " heading, "- " bullet, blank line separated.
-import { moreFaqs, moreGlossary, morePlaybook, morePosts, moreWalkthroughs } from "./articlesMore";
+import { moreFaqs, moreGlossary, morePlaybook, moreWalkthroughs } from "./articlesMore";
 import { moreLegal } from "./legalMore";
 
 export type Article = { slug: string; title: string; tag: string; summary: string; body: string };
 
-export const posts: Article[] = [
-  { slug: "follow-up-within-the-hour", tag: "Follow-up", title: "What belongs in a follow-up sent within the hour", summary: "Four parts, in order, and what to omit.", body: `A follow-up has one job: make the next step easy. Speed helps, but only if the note is specific.
-
-## Open with their problem
-Start with the thing they said was costing them time or money, in their words. It shows you listened and frames everything after it.
-
-## List the commitments
-- What you will send, and when
-- What they agreed to do
-- The next meeting, with a date
-
-## Answer the open question
-If something could not be answered on the call, answer it or say when you will.
-
-## Cut the rest
-Skip the company history and the feature list. A short message gets read on a phone, between meetings.` },
-  { slug: "single-threaded-deals", tag: "Pipeline", title: "Spotting a single-threaded deal early", summary: "One engaged contact is not a buying committee.", body: `A deal with one contact depends on one calendar, one opinion and one job staying the same.
-
-## Signs to watch
-- Every meeting has the same single attendee
-- You have never heard from whoever controls the budget
-- Your contact speaks for colleagues you have not met
-
-## How to widen it
-Ask for help rather than permission. “Who will have to live with this day to day?” usually produces a name. Offer something that person would want, such as a short session on rollout.` },
-  { slug: "crm-hygiene-is-a-design-problem", tag: "RevOps", title: "Record hygiene is a design problem", summary: "Reminders do not fix a process that asks for typing after every call.", body: `Teams try reminders, dashboards of shame and required fields. The data improves for a fortnight.
-
-## Why it slips
-The work happens at the worst moment, after a call and before the next one, and the person doing it gets little back.
-
-## Change the job
-Capture values from the conversation and ask the rep to confirm. Reviewing four suggestions is a different task from remembering and typing them.
-
-## Keep evidence
-Store the sentence behind each value. When a number is challenged, you can check it.` },
-  { slug: "discovery-questions-that-earn-answers", tag: "Coaching", title: "Discovery questions that earn real answers", summary: "Ask about events, not opinions.", body: `“What are your pain points?” invites a shrug.
-
-## Ask about a recent time
-“Tell me about the last month-end.” Stories carry numbers, people and consequences.
-
-## Follow the cost
-- What happens when that goes wrong?
-- Who notices first?
-- What have you tried?
-
-## Leave silence
-The useful detail often arrives after the pause.` },
-  { slug: "ai-in-sales-without-the-fiction", tag: "AI", title: "Using AI in sales without inventing facts", summary: "Keep arithmetic in code and claims tied to sources.", body: `Language models write fluently, which makes their mistakes easy to miss.
-
-## Three rules
-- Totals, win rates and dates are calculated from records, never generated
-- Claims about a buyer point to a call
-- Changes to data wait for a person
-
-## Accept unknown
-A blank field is honest. A plausible guess is worse than nothing, because someone will forecast on it.` },
-];
+export { posts } from "./posts";
 
 export const walkthroughs: Article[] = [
-  { slug: "first-follow-up", tag: "Walkthrough · illustrative", title: "From transcript to follow-up in one sitting", summary: "An illustrative example using a made-up company, Northwind Freight.", body: `This is an illustrative scenario to show the product. It is not a customer story.
+  { slug: "first-follow-up", tag: "Walkthrough · example", title: "From transcript to follow-up in one sitting", summary: "An example scenario using a made-up company, Northwind Freight.", body: `This is an example scenario to show the product. It is not a customer story.
 
 ## The situation
 Priya has finished a 30-minute discovery call with Northwind Freight and has another in ten minutes.
@@ -79,7 +23,7 @@ Budget and decision maker are suggested with quotes. She approves both.
 
 ## Step 4: send the email
 The draft lists the questionnaire she promised. She copies it into her mail client.` },
-  { slug: "stalled-deal", tag: "Walkthrough · illustrative", title: "Inspecting a stalled deal before the forecast call", summary: "An illustrative example using a made-up company, Cobalt Labs.", body: `This is an illustrative scenario to show the product. It is not a customer story.
+  { slug: "stalled-deal", tag: "Walkthrough · example", title: "Inspecting a stalled deal before the forecast call", summary: "An example scenario using a made-up company, Cobalt Labs.", body: `This is an example scenario to show the product. It is not a customer story.
 
 ## The flag
 The deal page shows no activity for 14 days and only one contact.
@@ -89,7 +33,7 @@ The manager asks, “What concern is still open?” The answer cites a call wher
 
 ## The plan
 A next-move plan suggests answering it in writing and inviting a technical colleague. Both become tasks with dates.` },
-  { slug: "handoff", tag: "Walkthrough · illustrative", title: "Handing a signed deal to customer success", summary: "An illustrative example of keeping promises intact.", body: `This is an illustrative scenario to show the product. It is not a customer story.
+  { slug: "handoff", tag: "Walkthrough · example", title: "Handing a signed deal to customer success", summary: "An example scenario of keeping promises intact.", body: `This is an example scenario to show the product. It is not a customer story.
 
 ## Before the kickoff
 The success lead opens the deal workspace and reads the goals, concerns and commitments from the sales calls.
@@ -102,7 +46,7 @@ Open commitments become tasks with new owners.` },
 ];
 
 export const playbook: [string, string][] = [
-  ["Start with one workflow", "Pick the chore that hurts most, usually call follow-up. Measure how long it takes today, so you can tell whether anything changed."],
+  ["Start with one workflow", "Pick the workflow with the highest cost, usually call follow-up. Measure how long it takes today, so you can tell whether anything changed."],
   ["Get clean inputs", "Turn on transcription in your meeting tool and tell buyers you record. Consent comes first, and the law differs by place."],
   ["Write your format", "Decide what every summary must capture. Six useful headings beat twenty aspirational ones."],
   ["Keep a person in the loop", "Review drafts and approve field changes. It catches errors and builds trust."],
@@ -204,7 +148,6 @@ Each party protects the other’s confidential information.
 Either party may end the subscription. On request, workspace data is deleted.` },
 };
 
-posts.push(...morePosts);
 walkthroughs.push(...moreWalkthroughs);
 glossary.push(...moreGlossary);
 glossary.sort((a, b) => a[0].localeCompare(b[0]));

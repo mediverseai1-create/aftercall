@@ -9,7 +9,7 @@ export default async function Page() {
   ]);
   return (
     <>
-      <Title title="Coaching" sub="A review of one call with one thing to practise. 10 credits, Pro and Business." />
+      <Title title="Coaching" sub="A review of one call with one thing to practice. 10 credits, Pro and Business." />
       <Panel className="mb-6"><Generate kind="coaching" field="call_id" options={(options.data ?? []).map((o: Record<string, string>) => ({ id: o.id, name: o.title }))} label="Call" cta="Review call" /></Panel>
       <Docs docs={docs.data ?? []} />
     </>

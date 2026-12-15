@@ -52,7 +52,7 @@ export const resourcesMenu: NavColumn[] = [
   { title: "Read", links: [
     { label: "Blog", href: "/blog", note: "Practical sales writing" },
     { label: "AI in sales playbook", href: "/playbook", note: "A step-by-step guide" },
-    { label: "Help centre", href: "/help", note: "How to do things" },
+    { label: "Help center", href: "/help", note: "Guides for every workflow" },
     { label: "Glossary", href: "/glossary", note: "Sales terms, explained" },
   ] },
 ];
@@ -61,5 +61,5 @@ export const footerColumns: NavColumn[][] = [
   [{ title: "Product", links: [{ label: "AI sales assistant", href: "/ai-sales-assistant" }, { label: "Ask AfterCall", href: "/product/ask" }, { label: "Deal inspection", href: "/product/deal-inspection" }, { label: "CRM autofill", href: "/product/crm-autofill" }, { label: "Follow-up emails", href: "/product/follow-up-emails" }, { label: "Pricing", href: "/pricing" }] }],
   [{ title: "Solutions", links: servicesMenu.map(({ label, href }) => ({ label, href })) }],
   [{ title: "Company", links: [{ label: "About us", href: "/about" }, { label: "Security", href: "/security" }, { label: "Integrations", href: "/integrations" }, { label: "Comparisons", href: "/compare" }] }],
-  [{ title: "Learn", links: [{ label: "Resource hub", href: "/resources" }, { label: "Blog", href: "/blog" }, { label: "Help centre", href: "/help" }, { label: "FAQs", href: "/faq" }, { label: "Glossary", href: "/glossary" }] }],
+  [{ title: "Learn", links: [{ label: "Resource hub", href: "/resources" }, { label: "Blog", href: "/blog" }, { label: "Help center", href: "/help" }, { label: "FAQs", href: "/faq" }, { label: "Glossary", href: "/glossary" }] }],
 ];

@@ -130,7 +130,7 @@ export async function ask(db: SupabaseClient, orgId: string, question: string, d
 export const DOCS = {
   brief: { cost: "brief", title: "Pre-meeting brief", prompt: "Write a one-page pre-meeting brief with headings: Snapshot, People, What happened so far, Open commitments, Risks, Suggested agenda, Questions to ask." },
   play: { cost: "play", title: "Next best moves", prompt: "Recommend up to five next actions for this deal, ranked, each with the reason and the evidence. Use any saved team plays that fit." },
-  coaching: { cost: "coaching", title: "Coaching review", prompt: "Review the seller's performance on this call. Headings: What worked, What to improve (quote the moment), Discovery, Objection handling, Next step secured, One thing to practise, Score out of 10." },
+  coaching: { cost: "coaching", title: "Coaching review", prompt: "Review the seller's performance on this call. Headings: What worked, What to improve (quote the moment), Discovery, Objection handling, Next step secured, One thing to practice, Score out of 10." },
   business_case: { cost: "business_case", title: "Business case", prompt: "Draft a short business case the champion could forward: Current situation, Cost of the problem (only stated figures), Proposed approach, Expected outcomes, Risks, Next steps. Mark missing information in [brackets]." },
 } as const;
 export type DocKind = keyof typeof DOCS;

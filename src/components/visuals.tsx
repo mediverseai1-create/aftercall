@@ -129,7 +129,7 @@ function CoachMock() {
     <Window title="Coaching review">
       <div className="flex items-center justify-between"><p className="text-xs font-semibold">Discovery · Lumen Co</p><span className="rounded bg-[#ecebfd] px-2 py-0.5 text-[11px] font-semibold text-[#4b3fd1]">7 / 10</span></div>
       {[["✓", "Asked what month end costs today"], ["✓", "Agreed a dated next step"], ["!", "Moved past the retraining worry"], ["!", "Budget owner not identified"]].map(([m, t]) => <p key={t} className="mt-2.5 flex gap-2 text-xs"><b className={m === "✓" ? "text-[#067647]" : "text-[#b54708]"}>{m}</b>{t}</p>)}
-      <div className="mt-4 rounded border border-line bg-cream p-2.5 text-[11px]"><b>Practise next:</b> when a concern comes up, ask one question before answering it.</div>
+      <div className="mt-4 rounded border border-line bg-cream p-2.5 text-[11px]"><b>Practice next:</b> when a concern comes up, ask one question before answering it.</div>
     </Window>
   );
 }

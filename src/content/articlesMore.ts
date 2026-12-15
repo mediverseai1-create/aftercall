@@ -3,83 +3,8 @@ import type { Article } from "./articles";
 
 const p = (slug: string, tag: string, title: string, summary: string, body: string): Article => ({ slug, tag, title, summary, body });
 
-export const morePosts: Article[] = [
-  p("mutual-action-plans", "Pipeline", "A mutual action plan the buyer will actually use", "Short, dated, and owned by both sides.", `A plan that lives only with the seller is a wish list.
-
-## Build it on the call
-Ask what has to happen before they can decide, and write the steps in their order.
-
-## Give every line an owner
-- One named person, not a department
-- A date, even if it is provisional
-- What done looks like
-
-## Keep it short
-Five or six lines get read. Thirty lines get filed. Revisit it at the start of each meeting and move dates openly.`),
-  p("handling-we-built-it-ourselves", "Objections", "Answering “we already built something”", "Treat the in-house tool as a success with a running cost.", `Someone at the buyer built that tool and may be in the room.
-
-## Ask before comparing
-- Who maintains it?
-- What has been waiting on the list for it?
-- What happens when that person is away?
-
-## Let them do the sums
-Do not estimate their costs for them. If they give you hours or money, record the figure and use theirs.
-
-## Leave a way to keep it
-Sometimes the right answer is to replace one part. Say so when it is true.`),
-  p("forecast-calls-without-theatre", "Management", "Forecast calls without the theatre", "Spend the hour on evidence and decisions.", `A round of status updates rewards the best storyteller.
-
-## Read before meeting
-Summaries, open concerns and missed dates can be checked in advance.
-
-## Discuss only the doubtful
-Pick the deals with a warning against them: no next step, one contact, a passed close date.
-
-## End each one with an action
-If nothing will change as a result of the discussion, it did not need the room.`),
-  p("recording-calls-with-consent", "Practice", "Recording calls: ask first, plainly", "Consent rules differ. Good manners do not.", `Before you upload a conversation, make sure you were allowed to capture it.
-
-## Say it at the start
-Explain that you are recording or transcribing, why, and who will see it.
-
-## Offer an alternative
-If someone objects, stop and take notes by hand.
-
-## Know your rules
-Some places require every participant to agree. Check the law where you and your buyers are, and ask a lawyer if unsure. This article is general information, not legal advice.`),
-  p("handover-to-customer-success", "Handoff", "What customer success needs from a sale", "Goals, promises, people and risks.", `The buyer assumes your company remembers what they said. Prove it.
-
-## Pass on four things
-- The problem they bought to solve and how they will judge it
-- Every commitment made about timing, scope or support
-- The people: sponsor, users, sceptics
-- Concerns that were parked rather than resolved
-
-## Use their words
-A quoted sentence survives handover better than a paraphrase.`),
-  p("writing-shorter-proposals", "Follow-up", "Proposals people finish reading", "Lead with their decision, not your history.", `## Open with a summary they can forward
-The problem, the proposed scope, the price and the date a decision is needed.
-
-## Say what is excluded
-It prevents the argument that would otherwise happen in month two.
-
-## State prices as agreed
-Do not introduce new numbers in writing that were never discussed.`),
-  p("reading-buying-signals", "Discovery", "Buying signals worth writing down", "Actions count for more than compliments.", `“This looks great” costs nothing to say.
-
-## Stronger signals
-- They bring a colleague you did not ask for
-- They ask how rollout or contracting works
-- They share a date that matters to them
-- They agree to do something, then do it
-
-## Record the sentence
-When you review the deal later, you want what was said rather than how it felt.`),
-];
-
 export const moreWalkthroughs: Article[] = [
-  p("record-updates", "Walkthrough · illustrative", "Approving record updates after a demo", "An illustrative example using a made-up company, Atlas Clinics.", `This is an illustrative scenario to show the product. It is not a customer story.
+  p("record-updates", "Walkthrough · example", "Approving record updates after a demo", "An example scenario using a made-up company, Atlas Clinics.", `This is an example scenario to show the product. It is not a customer story.
 
 ## After the demo
 Sam uploads the transcript and attaches it to the Atlas Clinics deal.
@@ -89,7 +14,7 @@ A budget figure, a next step and a named decision maker appear, each beside the 
 
 ## What Sam does
 Sam approves the next step and decision maker. The figure was a rough guess said aloud, so Sam rejects it. Nothing changes until a button is pressed.`),
-  p("meeting-prep", "Walkthrough · illustrative", "Preparing for a second meeting in ten minutes", "An illustrative example using a made-up company, Lumen Co.", `This is an illustrative scenario to show the product. It is not a customer story.
+  p("meeting-prep", "Walkthrough · example", "Preparing for a second meeting in ten minutes", "An example scenario using a made-up company, Lumen Co.", `This is an example scenario to show the product. It is not a customer story.
 
 ## Generate the brief
 Mei opens the deal and creates a pre-meeting brief with the instruction “focus on rollout”.
@@ -99,7 +24,7 @@ It lists who has attended, what is still open and what is not yet known.
 
 ## Ask one more thing
 On the home page, Mei asks what the buyer said about timing and follows the citation back to the call.`),
-  p("connect-an-assistant", "Walkthrough · illustrative", "Connecting your own AI assistant over MCP", "Pro and Business: give an assistant read access to deals, calls and tasks.", `This walkthrough uses sample data.
+  p("connect-an-assistant", "Walkthrough · example", "Connecting your own AI assistant over MCP", "Pro and Business: give an assistant read access to deals, calls and tasks.", `This walkthrough uses sample data.
 
 ## Create a key
 Open Integrations and create an API key. Copy it then; it is shown once.

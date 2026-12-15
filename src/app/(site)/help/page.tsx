@@ -3,7 +3,7 @@ import { help } from "@/content/articles";
 import { helpGroups } from "@/content/articlesMore";
 import { Banner } from "@/components/Page";
 import { Cards, Cta, Faq, Heading, Section } from "@/components/sections";
-export const metadata: Metadata = { title: "Help centre" };
+export const metadata: Metadata = { title: "Help center" };
 const id = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 export default function Help() {
   return (<><Banner chip="Help" title="Run AfterCall at full capability" text="Guides for every part of the workspace." />
